@@ -6,8 +6,8 @@ Projet C - ISEN 1 - Décembre 2026
 ## Équipe
 | Membre | Rôle | Module | Fichiers |
 |---|---|---|---|
-| Nom 1 | Chef de projet | Caisse | caisse.h, caisse.c |
-| Nom 2 | Responsable des envois | Boissons | boissons.h, boissons.c |
+| Ostap Alban | Chef de projet et responsable des envois | Caisse | caisse.h, caisse.c |
+| Nom 2 | Développeur | Boissons | boissons.h, boissons.c |
 | Nom 3 | Développeur | Interface | interface.h, interface.c, main.c |
 | Nom 4 | Développeur | Statistiques | stats.h, stats.c |
 
