@@ -20,5 +20,4 @@ Projet C - ISEN 1 - Décembre 2026
 | 04/01 | Soutenance (date à confirmer) |
 
 ## Utilisation de l'IA
-À compléter : outils utilisés et pour quoi faire.
-test
+outils utilisés et pour quoi faire.
