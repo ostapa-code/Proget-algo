@@ -6,9 +6,9 @@ Projet C - ISEN 1 - Décembre 2026
 ## Équipe
 | Membre | Rôle | Module | Fichiers |
 |---|---|---|---|
-| Ostap Alban | Chef de projet et responsable des envois | Caisse | caisse.h, caisse.c |
-| Nom 2 | Développeur | Boissons | boissons.h, boissons.c |
-| Nom 3 | Développeur | Interface | interface.h, interface.c, main.c |
+| Chiariada Enzo | Développeur | Caisse | caisse.h, caisse.c |
+| Dubravina Sophie | Développeur | Boissons | boissons.h, boissons.c |
+| Ostap Alban | Chef de projet et responsable des envois | Interface | interface.h, interface.c, main.c |
 | Sego Cyrano| Développeur | Statistiques | stats.h, stats.c |
 
 ## Planning prévu
