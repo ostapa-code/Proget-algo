@@ -20,4 +20,5 @@ Projet C - ISEN 1 - Décembre 2026
 | 04/01 | Soutenance (date à confirmer) |
 
 ## Utilisation de l'IA
-outils utilisés et pour quoi faire.
+- Claude : aide à l'utilisation de Git, proposition des fichiers .h,
+  du Makefile et du planning, relus et adaptés par l'équipe.
