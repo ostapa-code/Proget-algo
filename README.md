@@ -8,7 +8,7 @@ Projet C - ISEN 1 - Décembre 2026
 |---|---|---|---|
 | Ostap Alban | Chef de projet et responsable des envois | Caisse | caisse.h, caisse.c |
 | Nom 2 | Développeur | Boissons | boissons.h, boissons.c |
-| sego cyrano | Développeur | Interface | interface.h, interface.c, main.c |
+| cyrano | Développeur | Interface | interface.h, interface.c, main.c |
 | Nom 4 | Développeur | Statistiques | stats.h, stats.c |
 
 ## Planning prévu
