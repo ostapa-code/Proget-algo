@@ -1,3 +1,6 @@
+/* Module 1 : Caisse
+   Responsable : Chiariada Enzo */
+
 #ifndef CAISSE_H
 #define CAISSE_H
 
