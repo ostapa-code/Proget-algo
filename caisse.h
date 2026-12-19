@@ -1,40 +1,40 @@
 /* Module 1 : Caisse
    Responsable : Chiariada Enzo */
-
 #ifndef CAISSE_H
 #define CAISSE_H
 
-/* Module caisse : gestion d'une caisse de pieces.
- * Les valeurs sont en centimes (int) pour eviter les erreurs d'arrondi. */
-
 #define NB_TYPES 6
 
-/* Valeurs des 6 pieces, de la plus grande a la plus petite :
- * 2 EUR, 1 EUR, 0,50 EUR, 0,20 EUR, 0,10 EUR, 0,05 EUR */
-extern const int VALEURS[NB_TYPES];
-
-typedef struct {
-    int nb[NB_TYPES];   /* nb[i] = nombre de pieces de valeur VALEURS[i] */
+/* Structure de tableaux (cours sur les structures) :
+   valeur[i] = valeur de la piece en centimes (200, 100, 50, 20, 10, 5)
+   nb[i]     = nombre de pieces de cette valeur dans la caisse */
+typedef struct Caisse
+{
+    int valeur[NB_TYPES];
+    int nb[NB_TYPES];
 } Caisse;
 
-/* Vide la caisse (0 piece de chaque type). */
-void initCaisse(Caisse *c);
+/* Renvoie une caisse avec les 6 valeurs remplies et 0 piece de chaque */
+Caisse initCaisse(void);
 
-/* Issue #6 : encaisse une piece (valeur en centimes).
- * Retourne 1 si la piece est reconnue et ajoutee, 0 si la valeur est inconnue. */
-int encaisserPiece(Caisse *c, int valeur);
+/* Renvoie l'indice de la piece de cette valeur, -1 si elle n'existe pas */
+int indicePiece(Caisse c, int valeur);
 
-/* Issue #8 : rend la monnaie pour 'montant' centimes en utilisant seulement
- * les pieces presentes en caisse. rendu[i] recoit le nombre de pieces
- * VALEURS[i] rendues.
- * Retourne 1 si le rendu est possible (la caisse est alors mise a jour),
- * 0 si impossible (la caisse n'est pas modifiee). */
-int rendreMonnaie(Caisse *c, int montant, int rendu[NB_TYPES]);
+/* Ajoute une piece d'indice i et renvoie la caisse modifiee */
+Caisse ajouterPiece(Caisse c, int i);
 
-/* Issue #9 : total de la caisse en centimes. */
-int totalCaisse(const Caisse *c);
+/* Remplit rendu[] (un tableau est modifiable par la fonction) avec les
+   pieces a rendre pour montant centimes. Renvoie 1 si c'est possible, 0 sinon */
+int calculerRendu(Caisse c, int montant, int rendu[NB_TYPES]);
 
-/* Issue #9 : affiche le nombre de pieces de chaque type et le total en euros. */
-void afficherCaisse(const Caisse *c);
+/* Retire les pieces de pieces[] et renvoie la caisse modifiee
+   (sert au rendu de monnaie ET au remboursement) */
+Caisse retirerPieces(Caisse c, int pieces[NB_TYPES]);
 
-#endif /* CAISSE_H */
+/* Total de la caisse en centimes */
+int totalCaisse(Caisse c);
+
+/* Affiche le nombre de pieces de chaque valeur et le total */
+void afficherCaisse(Caisse c);
+
+#endif
