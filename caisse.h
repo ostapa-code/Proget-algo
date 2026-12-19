@@ -1,40 +1,21 @@
-/* Module 1 : Caisse
-   Responsable : Chiariada Enzo */
+/* Renvoie l'indice de la piece de cette valeur, -1 si elle n'existe pas */
+int indicePiece(Caisse c, int valeur);
 
-#ifndef CAISSE_H
-#define CAISSE_H
+/* Ajoute une piece d'indice i et renvoie la caisse modifiee */
+Caisse ajouterPiece(Caisse c, int i);
 
-/* Module caisse : gestion d'une caisse de pieces.
- * Les valeurs sont en centimes (int) pour eviter les erreurs d'arrondi. */
+/* Remplit rendu[] (un tableau est modifiable par la fonction) avec les
+   pieces a rendre pour montant centimes. Renvoie 1 si c'est possible, 0 sinon */
+int calculerRendu(Caisse c, int montant, int rendu[NB_TYPES]);
 
-#define NB_TYPES 6
+/* Retire les pieces de pieces[] et renvoie la caisse modifiee
+   (sert au rendu de monnaie ET au remboursement) */
+Caisse retirerPieces(Caisse c, int pieces[NB_TYPES]);
 
-/* Valeurs des 6 pieces, de la plus grande a la plus petite :
- * 2 EUR, 1 EUR, 0,50 EUR, 0,20 EUR, 0,10 EUR, 0,05 EUR */
-extern const int VALEURS[NB_TYPES];
+/* Total de la caisse en centimes */
+int totalCaisse(Caisse c);
 
-typedef struct {
-    int nb[NB_TYPES];   /* nb[i] = nombre de pieces de valeur VALEURS[i] */
-} Caisse;
+/* Affiche le nombre de pieces de chaque valeur et le total */
+void afficherCaisse(Caisse c);
 
-/* Vide la caisse (0 piece de chaque type). */
-void initCaisse(Caisse *c);
-
-/* Issue #6 : encaisse une piece (valeur en centimes).
- * Retourne 1 si la piece est reconnue et ajoutee, 0 si la valeur est inconnue. */
-int encaisserPiece(Caisse *c, int valeur);
-
-/* Issue #8 : rend la monnaie pour 'montant' centimes en utilisant seulement
- * les pieces presentes en caisse. rendu[i] recoit le nombre de pieces
- * VALEURS[i] rendues.
- * Retourne 1 si le rendu est possible (la caisse est alors mise a jour),
- * 0 si impossible (la caisse n'est pas modifiee). */
-int rendreMonnaie(Caisse *c, int montant, int rendu[NB_TYPES]);
-
-/* Issue #9 : total de la caisse en centimes. */
-int totalCaisse(const Caisse *c);
-
-/* Issue #9 : affiche le nombre de pieces de chaque type et le total en euros. */
-void afficherCaisse(const Caisse *c);
-
-#endif /* CAISSE_H */
+#endif
