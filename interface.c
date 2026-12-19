@@ -31,3 +31,38 @@ int lireEntier(int min, int max)
 
     return valeur;
 }
+Distributeur demarrer(void)
+{
+    Distributeur d;
+    int i = 0;
+
+    printf("=== Demarrage du distributeur ===\n");
+
+    /* 1) Fond de caisse : nombre de pieces de chaque valeur */
+    d.caisse = initCaisse();
+    for (i = 0; i < NB_TYPES; i++)
+    {
+        printf("Nombre de pieces de %d centimes : ", d.caisse.valeur[i]);
+        d.caisse.nb[i] = lireEntier(0, 100);
+    }
+
+    /* 2) Stock de chaque boisson */
+    initialiserBoissons(d.catalogue);
+    for (i = 0; i < NB_BOISSONS; i++)
+    {
+        printf("Stock de %s : ", d.catalogue[i].nom);
+        d.catalogue[i].stock = lireEntier(0, 50);
+    }
+
+    /* 3) Statistiques a zero */
+    d.stats = initialiserStats();
+
+    /* 4) Code proprietaire */
+    printf("Code proprietaire (4 chiffres) : ");
+    d.code = lireEntier(1000, 9999);
+
+    /* 5) La machine est en marche */
+    d.enMarche = 1;
+
+    return d;
+}
