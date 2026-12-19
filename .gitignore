@@ -1,3 +1,4 @@
 *.o
 *.out
 distributeur
+.vscode/c_cpp_properties.json

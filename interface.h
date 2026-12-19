@@ -38,4 +38,5 @@ int vendreBoisson(Caisse *c, Boisson catalogue[NB_BOISSONS], Stats *s, int i);
    Renvoie 1 s'il faut arreter la machine, 0 sinon */
 int menuProprietaire(Caisse *c, Boisson catalogue[NB_BOISSONS], Stats *s);
 
+
 #endif
