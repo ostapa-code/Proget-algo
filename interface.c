@@ -110,3 +110,72 @@ int verifierCode(int code)
     printf("Acces refuse.\n");
     return 0;
 }
+
+Distributeur vendreBoisson(Distributeur d, int i)
+{
+    int prix = 0;
+    int paye = 0;
+    int valeur = 0;
+    int k = 0;
+    int j = 0;
+    int insere[NB_TYPES] = {0};
+    int rendu[NB_TYPES] = {0};
+
+    /* 1) La boisson est-elle disponible ? */
+    if (estDisponible(d.catalogue, i) == 0)
+    {
+        printf("Desole, %s n'est plus disponible.\n", d.catalogue[i].nom);
+        return d;
+    }
+
+    prix = d.catalogue[i].prix;
+    printf("%s : %d,%02d euros\n", d.catalogue[i].nom, prix / 100, prix % 100);
+
+    /* 2) Paiement piece par piece */
+    while (paye < prix)
+    {
+        printf("Reste a payer : %d,%02d euros. Inserez une piece (en centimes) : ",
+               (prix - paye) / 100, (prix - paye) % 100);
+        valeur = lireEntier(5, 200);
+        k = indicePiece(d.caisse, valeur);
+
+        if (k == -1)
+        {
+            printf("Piece refusee (pieces acceptees : 200, 100, 50, 20, 10, 5).\n");
+        }
+        else
+        {
+            d.caisse = ajouterPiece(d.caisse, k);
+            insere[k]++;
+            paye = paye + valeur;
+        }
+    }
+
+    /* 3) Rendu de monnaie, ou remboursement */
+    if (calculerRendu(d.caisse, paye - prix, rendu) == 1)
+    {
+        d.caisse = retirerPieces(d.caisse, rendu);
+        if (paye > prix)
+        {
+            printf("Monnaie rendue :");
+            for (j = 0; j < NB_TYPES; j++)
+            {
+                if (rendu[j] > 0)
+                {
+                    printf(" %d x %d c", rendu[j], d.caisse.valeur[j]);
+                }
+            }
+            printf("\n");
+        }
+        retirerBoisson(d.catalogue, i);
+        d.stats = enregistrerVente(d.stats, i);
+        printf("Votre %s est pret. Bonne degustation !\n", d.catalogue[i].nom);
+    }
+    else
+    {
+        d.caisse = retirerPieces(d.caisse, insere);
+        printf("Monnaie impossible a rendre : vous etes rembourse.\n");
+    }
+
+    return d;
+}
