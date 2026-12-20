@@ -66,3 +66,47 @@ Distributeur demarrer(void)
 
     return d;
 }
+int menuPrincipal(Distributeur d)
+{
+    int choix = 0;
+
+    printf("\n===== DISTRIBUTEUR DE BOISSONS =====\n");
+    afficherBoissons(d.catalogue);
+    
+    printf("%d - Etat de la caisse (proprietaire)\n", CHOIX_CAISSE);
+    printf("%d - Menu proprietaire\n", CHOIX_PROPRIETAIRE);
+    printf("Votre choix : ");
+
+    do
+    {
+        choix = lireEntier(1, 9);
+        if (choix == 6 || choix == 7)
+        {
+            printf("Ce choix n'existe pas, recommencez : ");
+        }
+    } while (choix == 6 || choix == 7);
+
+    return choix;
+}
+
+int verifierCode(int code)
+{
+    int essai = 0;
+    int saisie = 0;
+
+    for (essai = 1; essai <= 3; essai++)
+    {
+        printf("Code proprietaire : ");
+        saisie = lireEntier(0, 9999);
+
+        if (saisie == code)
+        {
+            return 1;
+        }
+
+        printf("Code faux, il reste %d essai(s).\n", 3 - essai);
+    }
+
+    printf("Acces refuse.\n");
+    return 0;
+}
