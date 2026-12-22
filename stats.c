@@ -3,96 +3,67 @@
 #include <stdio.h>
 #include "stats.h"
 
-void initialiserStats(Stats *s)
+Stats initialiserStats(void)
 {
-    int j, b;
-
-    for (j = 0; j < NB_JOURS; j++) {
-        for (b = 0; b < NB_BOISSONS; b++) {
-            s->ventes[j][b] = 0;
-        }
-    }
-    s->jourActuel = 0;
+    Stats s;
+    for (int j = 0; j < NB_JOURS; j++)
+        for (int i = 0; i < NB_BOISSONS; i++)
+            s.ventes[j][i] = 0;
+    s.jourActuel = 0;
+    return s;
 }
 
-int enregistrerVente(Stats *s, int i)
+Stats enregistrerVente(Stats s, int i)
 {
-    if (i < 0 || i >= NB_BOISSONS) {
-        return 0;
-    }
-    s->ventes[s->jourActuel][i]++;
-    return 1;
+    if (i >= 0 && i < NB_BOISSONS)
+        s.ventes[s.jourActuel][i]++;
+    return s;
 }
 
-int recetteJour(const Stats *s, const Boisson catalogue[NB_BOISSONS], int jour)
+int recetteJour(Stats s, Boisson catalogue[NB_BOISSONS], int jour)
 {
-    int b;
     int total = 0;
-
-    if (jour < 0 || jour >= NB_JOURS) {
+    if (jour < 0 || jour >= NB_JOURS)
         return 0;
-    }
-    for (b = 0; b < NB_BOISSONS; b++) {
-        total += s->ventes[jour][b] * catalogue[b].prix;
-    }
+    for (int i = 0; i < NB_BOISSONS; i++)
+        total += s.ventes[jour][i] * catalogue[i].prix;
     return total;
 }
 
-int recetteSemaine(const Stats *s, const Boisson catalogue[NB_BOISSONS])
+int recetteSemaine(Stats s, Boisson catalogue[NB_BOISSONS])
 {
-    int j;
     int total = 0;
-
-    for (j = 0; j < NB_JOURS; j++) {
+    for (int j = 0; j < NB_JOURS; j++)
         total += recetteJour(s, catalogue, j);
-    }
     return total;
 }
 
-void afficherBilanJour(const Stats *s, const Boisson catalogue[NB_BOISSONS])
+void afficherBilanJour(Stats s, Boisson catalogue[NB_BOISSONS])
 {
-    int b;
-    int j = s->jourActuel;
-    int recette = recetteJour(s, catalogue, j);
-
-    printf("=== Bilan du jour %d ===\n", j + 1);
-    for (b = 0; b < NB_BOISSONS; b++) {
-        printf("%-20s : %d vente(s)\n", catalogue[b].nom, s->ventes[j][b]);
-    }
-    printf("Recette du jour : %d.%02d EUR\n", recette / 100, recette % 100);
+    int r = recetteJour(s, catalogue, s.jourActuel);
+    printf("\n--- Bilan du jour %d ---\n", s.jourActuel + 1);
+    for (int i = 0; i < NB_BOISSONS; i++)
+        printf("%s : %d\n", catalogue[i].nom, s.ventes[s.jourActuel][i]);
+    printf("Recette : %d,%02d euros\n", r / 100, r % 100);
 }
 
-void afficherBilanSemaine(const Stats *s, const Boisson catalogue[NB_BOISSONS])
+void afficherBilanSemaine(Stats s, Boisson catalogue[NB_BOISSONS])
 {
-    int j, b;
-    int recette = recetteSemaine(s, catalogue);
-
-    printf("=== Bilan de la semaine ===\n");
-
-    /* En-tete : une colonne par boisson */
-    printf("%-8s", "Jour");
-    for (b = 0; b < NB_BOISSONS; b++) {
-        printf(" %-10.10s", catalogue[b].nom);
+    int r = recetteSemaine(s, catalogue);
+    printf("\n--- Bilan de la semaine ---\n");
+    for (int i = 0; i < NB_BOISSONS; i++) {
+        int total = 0;
+        for (int j = 0; j < NB_JOURS; j++)
+            total += s.ventes[j][i];
+        printf("%s : %d\n", catalogue[i].nom, total);
     }
-    printf("\n");
-
-    /* Une ligne par jour */
-    for (j = 0; j < NB_JOURS; j++) {
-        printf("Jour %-3d", j + 1);
-        for (b = 0; b < NB_BOISSONS; b++) {
-            printf(" %-10d", s->ventes[j][b]);
-        }
-        printf("\n");
-    }
-
-    printf("Recette de la semaine : %d.%02d EUR\n", recette / 100, recette % 100);
+    printf("Recette : %d,%02d euros\n", r / 100, r % 100);
 }
 
-int passerJourSuivant(Stats *s)
+Stats passerJourSuivant(Stats s)
 {
-    if (s->jourActuel + 1 >= NB_JOURS) {
-        return 0; /* la semaine est terminee */
-    }
-    s->jourActuel++;
-    return 1;
+    if (s.jourActuel >= NB_JOURS - 1)
+        return initialiserStats();
+    s.jourActuel++;
+    return s;
 }
