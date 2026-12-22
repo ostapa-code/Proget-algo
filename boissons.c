@@ -1,4 +1,6 @@
-//pomme was here 
+#include <stdio.h>
+#include <string.h>
+#include "boissons.h"
 
 /* Remplit le catalogue (noms et prix du sujet) avec des stocks a 0 */
 void initialiserBoissons(Boisson catalogue[NB_BOISSONS]){
@@ -24,7 +26,7 @@ void initialiserBoissons(Boisson catalogue[NB_BOISSONS]){
 }
 
 /* Renvoie 1 si la boisson i existe et a du stock, 0 sinon */
-int estDisponible(const Boisson catalogue[NB_BOISSONS], int i){
+int estDisponible(Boisson catalogue[NB_BOISSONS], int i){
     if (i>=0 && i<NB_BOISSONS && catalogue[i].stock > 0){
         return 1;
     }
@@ -52,18 +54,18 @@ int approvisionnerBoisson(Boisson catalogue[NB_BOISSONS], int i, int quantite){
 }
 
 /* Affiche les boissons disponibles, numerotees de 1 a 5, avec leur prix */
-void afficherBoissons(const Boisson catalogue[NB_BOISSONS]){
+void afficherBoissons(Boisson catalogue[NB_BOISSONS]){
     for (int i=0; i<NB_BOISSONS; i++){
         if (catalogue[i].stock > 0 ){
-            printf ("%d) - %s coute %.2f euro \n",i++,catalogue[i].nom,catalogue[i].prix/100.0);
+            printf ("%d) - %s coute %.2f euro \n",i+1,catalogue[i].nom,catalogue[i].prix/100.0);
         }
     }
 }
 
 /* Affiche le stock de toutes les boissons (pour le proprietaire) */
-void afficherStocks(const Boisson catalogue[NB_BOISSONS]){
+void afficherStocks(Boisson catalogue[NB_BOISSONS]){
     for (int i=0; i<NB_BOISSONS; i++){
-            printf ("Il y a %d  %s(%d) de %.2f euro \n",catalogue[i].stock,catalogue[i].nom,i++,catalogue[i].prix/100.0);   
+            printf ("Il y a %d  %s(%d) de %.2f euro \n",catalogue[i].stock,catalogue[i].nom,i+1,catalogue[i].prix/100.0);   
     }
 }
 
