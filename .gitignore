@@ -2,3 +2,5 @@
 *.out
 distributeur
 .vscode/
+test_*
+

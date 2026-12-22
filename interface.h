@@ -28,4 +28,5 @@ int verifierCode(int code);
 Distributeur vendreBoisson(Distributeur d, int i);
 Distributeur menuProprietaire(Distributeur d);
 
+
 #endif
