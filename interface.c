@@ -179,3 +179,69 @@ Distributeur vendreBoisson(Distributeur d, int i)
 
     return d;
 }
+
+
+
+Distributeur menuProprietaire(Distributeur d)
+{
+    int choix = 0;
+    int i = 0;
+    int quantite = 0;
+
+    do
+    {
+        printf("\n--- MENU PROPRIETAIRE ---\n");
+        printf("1 - Approvisionner\n");
+        printf("2 - Voir les stocks\n");
+        printf("3 - Cloturer la journee\n");
+        printf("4 - Bilan de la semaine\n");
+        printf("5 - Arreter la machine\n");
+        printf("0 - Retour\n");
+        printf("Votre choix : ");
+        choix = lireEntier(0, 5);
+
+        switch (choix)
+        {
+            case 1:
+        /* boissons */
+        afficherStocks(d.catalogue);
+        printf("Numero de la boisson (1 a %d) : ", NB_BOISSONS);
+        i = lireEntier(1, NB_BOISSONS) - 1;
+        printf("Quantite a ajouter : ");
+        quantite = lireEntier(0, 50);
+        approvisionnerBoisson(d.catalogue, i, quantite);
+
+        /* pieces */
+        for (i = 0; i < NB_TYPES; i++)
+        {
+        printf("Pieces de %d centimes a ajouter : ", d.caisse.valeur[i]);
+        quantite = lireEntier(0, 100);
+        d.caisse.nb[i] = d.caisse.nb[i] + quantite;
+        }
+        break;
+
+        case 2:
+        afficherStocks(d.catalogue);
+        break;
+
+        case 3:
+        afficherBilanJour(d.stats, d.catalogue);
+        if (d.stats.jourActuel == NB_JOURS - 1)
+        {
+        afficherBilanSemaine(d.stats, d.catalogue);
+        }
+        d.stats = passerJourSuivant(d.stats);
+        break;
+
+        case 4:
+        afficherBilanSemaine(d.stats, d.catalogue);
+        break;
+
+        case 5:
+        d.enMarche = 0;
+        break;
+        }
+    } while (choix != 0 && d.enMarche == 1);
+
+    return d;
+}
