@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include <stdio.h>
 /* Module 2 : Boissons
    Responsable : Dubravina Sophie */
 #ifndef BOISSONS_H
