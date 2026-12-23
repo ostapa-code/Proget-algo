@@ -37,5 +37,15 @@ Projet C - ISEN 1 - Décembre 2026
 | 23/12 | Vérification de main après les fusions du 22/12 au soir (boissons et interface, avec le menu propriétaire) | caisse.c reste à adapter à caisse.h : la compilation échoue encore |
 
 ## Utilisation de l'IA
-- Claude : aide à l'utilisation de Git, proposition des fichiers .h,
-  du Makefile et du planning, relus et adaptés par l'équipe.
+Outil utilisé : Claude (Anthropic).
+
+| Aide apportée | Détail |
+|---|---|
+| Git et GitHub | commandes, branches, pull requests, réparation d'un dépôt local abîmé |
+| Organisation | proposition du planning, aide à la rédaction du suivi dans le README et du CHANGELOG |
+| Structure du code | proposition des fichiers .h, du Makefile et du squelette de main.c |
+| Interface | description pas à pas des algorithmes de interface.c |
+| Vérification | compilation du projet et test d'une vente avec une caisse provisoire, non ajoutée au dépôt |
+
+Les propositions ont été relues et adaptées par l'équipe, et chacun doit
+pouvoir expliquer le code de son module.
