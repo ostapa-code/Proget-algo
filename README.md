@@ -34,6 +34,7 @@ Projet C - ISEN 1 - Décembre 2026
 | 19/12 | Fichiers .h et Makefile revus ; Interface : lireEntier, demarrer | Interface sur sa branche, pas encore fusionnée |
 | 20/12 | Interface : main, menuPrincipal, verifierCode, vente d'une boisson | menuProprietaire reste à faire |
 | 22/12 | Statistiques sans pointeurs fusionnées (PR #23) | boissons.c vide, caisse.c à adapter à caisse.h : la compilation échoue |
+| 23/12 | Sophie : boissons.c terminé et fusionné. Interface fusionnée, avec le menu propriétaire. Vente testée avec une caisse provisoire | caisse.c reste à adapter à caisse.h : la compilation échoue encore |
 
 ## Utilisation de l'IA
 - Claude : aide à l'utilisation de Git, proposition des fichiers .h,
