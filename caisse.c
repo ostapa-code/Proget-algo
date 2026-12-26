@@ -42,51 +42,44 @@ Caisse ajouterPiece(Caisse c, int i)
     return c;
 }
 
-/* Recherche recursive d'un rendu de 'reste' centimes avec les pieces des
-   indices idx..NB_TYPES-1, sans depasser le stock de la caisse.
-   (Un simple "on prend la plus grosse piece" peut echouer : par exemple
-   60 c avec une piece de 50 c et trois de 20 c.) */
-static int chercherRendu(Caisse c, int idx, int reste, int rendu[NB_TYPES])
+/* Nombre maximal de pieces d'une valeur utilisables pour ce montant */
+int maxPieces(int montant, int valeur, int stock)
 {
-    if (reste == 0)
+    int max = montant / valeur;
+    if (max > stock)
     {
-        for (int j = idx; j < NB_TYPES; j++)
-        {
-            rendu[j] = 0;
-        }
-        return 1;
+        max = stock;
     }
-    if (idx == NB_TYPES)
-    {
-        return 0;
-    }
+    return max;
+}
 
-    int max = reste / c.valeur[idx];
-    if (max > c.nb[idx])
+/* Remplit rendu[] avec les pieces a rendre pour montant centimes.
+   Renvoie 1 si c'est possible, 0 sinon. On essaie toutes les
+   combinaisons, en commencant par les plus grosses pieces. */
+int calculerRendu(Caisse c, int montant, int rendu[NB_TYPES])
+{
+    int a = 0, b = 0, d = 0, e = 0, f = 0, g = 0;
+
+    for (a = maxPieces(montant, c.valeur[0], c.nb[0]); a >= 0; a--)
+    for (b = maxPieces(montant, c.valeur[1], c.nb[1]); b >= 0; b--)
+    for (d = maxPieces(montant, c.valeur[2], c.nb[2]); d >= 0; d--)
+    for (e = maxPieces(montant, c.valeur[3], c.nb[3]); e >= 0; e--)
+    for (f = maxPieces(montant, c.valeur[4], c.nb[4]); f >= 0; f--)
+    for (g = maxPieces(montant, c.valeur[5], c.nb[5]); g >= 0; g--)
     {
-        max = c.nb[idx];
-    }
-    for (int n = max; n >= 0; n--)
-    {
-        rendu[idx] = n;
-        if (chercherRendu(c, idx + 1, reste - n * c.valeur[idx], rendu) == 1)
+        if (a * c.valeur[0] + b * c.valeur[1] + d * c.valeur[2]
+            + e * c.valeur[3] + f * c.valeur[4] + g * c.valeur[5] == montant)
         {
+            rendu[0] = a;
+            rendu[1] = b;
+            rendu[2] = d;
+            rendu[3] = e;
+            rendu[4] = f;
+            rendu[5] = g;
             return 1;
         }
     }
     return 0;
-}
-
-/* Remplit rendu[] avec les pieces a rendre pour montant centimes.
-   Renvoie 1 si c'est possible, 0 sinon. La caisse n'est pas modifiee
-   (c est passee par valeur) : c'est retirerPieces qui la modifie. */
-int calculerRendu(Caisse c, int montant, int rendu[NB_TYPES])
-{
-    if (montant < 0)
-    {
-        return 0;
-    }
-    return chercherRendu(c, 0, montant, rendu);
 }
 
 /* Retire les pieces de pieces[] et renvoie la caisse modifiee
