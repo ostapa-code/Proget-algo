@@ -47,6 +47,7 @@ Outil utilisé : Claude (Anthropic).
 | Structure du code | proposition des fichiers .h, du Makefile et du squelette de main.c |
 | Interface | description pas à pas des algorithmes de interface.c |
 | Vérification | compilation du projet et test d'une vente avec une caisse provisoire, non ajoutée au dépôt |
+| Tests et caisse (26/12) | étapes pour tester les saisies invalides, vérification de la fusion de la caisse, proposition d'un rendu de monnaie avec des boucles (sans récursivité) |
 
 Les propositions ont été relues et adaptées par l'équipe, et chacun doit
 pouvoir expliquer le code de son module.
