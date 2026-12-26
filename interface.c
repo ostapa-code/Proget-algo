@@ -31,6 +31,24 @@ int lireEntier(int min, int max)
 
     return valeur;
 }
+void afficherPiece(int valeur)
+{
+    if (valeur == 100)
+    {
+        printf("1 euro");
+    }
+    else if (valeur == 200)
+    {
+        printf("2 euros");
+    }
+    else
+    {
+        printf("%d centimes", valeur);
+    }
+}
+
+
+
 Distributeur demarrer(void)
 {
     Distributeur d;
@@ -42,7 +60,9 @@ Distributeur demarrer(void)
     d.caisse = initCaisse();
     for (i = 0; i < NB_TYPES; i++)
     {
-        printf("Nombre de pieces de %d centimes : ", d.caisse.valeur[i]);
+        printf("Nombre de pieces de ");
+	afficherPiece(d.caisse.valeur[i]);
+	printf(" : ");
         d.caisse.nb[i] = lireEntier(0, 100);
     }
 
@@ -134,14 +154,17 @@ Distributeur vendreBoisson(Distributeur d, int i)
     /* 2) Paiement piece par piece */
     while (paye < prix)
     {
-        printf("Reste a payer : %d,%02d euros. Inserez une piece (en centimes) : ",
-               (prix - paye) / 100, (prix - paye) % 100);
-        valeur = lireEntier(5, 200);
+        printf("Reste a payer : %d,%02d euros. Inserez une piece (1 ou 2 euros, ou 5, 10, 20, 50 centimes) : ", (prix - paye) / 100, (prix - paye) % 100);
+        valeur = lireEntier(1, 200);
+	if (valeur == 1 || valeur == 2)
+	{
+    		valeur = valeur * 100;
+	}
         k = indicePiece(d.caisse, valeur);
 
         if (k == -1)
         {
-            printf("Piece refusee (pieces acceptees : 200, 100, 50, 20, 10, 5).\n");
+            printf("Piece refusee (tapez 2, 1, 50, 20, 10 ou 5).\n");
         }
         else
         {
@@ -162,7 +185,9 @@ Distributeur vendreBoisson(Distributeur d, int i)
             {
                 if (rendu[j] > 0)
                 {
-                    printf(" %d x %d c", rendu[j], d.caisse.valeur[j]);
+                    printf(" %d x ", rendu[j]);
+		afficherPiece(d.caisse.valeur[j]);
+		printf(";");
                 }
             }
             printf("\n");
@@ -214,7 +239,9 @@ Distributeur menuProprietaire(Distributeur d)
         /* pieces */
         for (i = 0; i < NB_TYPES; i++)
         {
-        printf("Pieces de %d centimes a ajouter : ", d.caisse.valeur[i]);
+        printf("Pieces de ");
+	afficherPiece(d.caisse.valeur[i]);
+	printf(" a ajouter : ");
         quantite = lireEntier(0, 100);
         d.caisse.nb[i] = d.caisse.nb[i] + quantite;
         }
