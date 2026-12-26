@@ -1,100 +1,136 @@
+/* Module 1 : Caisse
+   Responsable : Chiariada Enzo
+   Implementation de caisse.h (structures passees par valeur, sans pointeurs
+   sur la caisse ; seuls les tableaux sont modifies par les fonctions). */
 #include <stdio.h>
 #include "caisse.h"
 
-const int VALEURS[NB_TYPES] = {200, 100, 50, 20, 10, 5};
-
-void initCaisse(Caisse *c)
+/* Renvoie une caisse avec les 6 valeurs remplies et 0 piece de chaque */
+Caisse initCaisse(void)
 {
-    for (int i = 0; i < NB_TYPES; i++) {
-        c->nb[i] = 0;
+    Caisse c;
+    int valeurs[NB_TYPES] = {200, 100, 50, 20, 10, 5};
+
+    for (int i = 0; i < NB_TYPES; i++)
+    {
+        c.valeur[i] = valeurs[i];
+        c.nb[i] = 0;
     }
+    return c;
 }
 
-/* ---------- Issue #6 : encaisser une piece ---------- */
-
-int encaisserPiece(Caisse *c, int valeur)
+/* Renvoie l'indice de la piece de cette valeur, -1 si elle n'existe pas */
+int indicePiece(Caisse c, int valeur)
 {
-    for (int i = 0; i < NB_TYPES; i++) {
-        if (VALEURS[i] == valeur) {
-            c->nb[i]++;
-            return 1;
+    for (int i = 0; i < NB_TYPES; i++)
+    {
+        if (c.valeur[i] == valeur)
+        {
+            return i;
         }
     }
-    return 0;   /* valeur inconnue (ex. 30 centimes) : refusee */
+    return -1;
 }
 
-/* ---------- Issue #8 : rendu de monnaie ---------- */
-
-/* Recherche recursive d'un rendu de 'reste' centimes avec les pieces
- * des types idx..NB_TYPES-1, sans depasser le stock.
- * On travaille uniquement sur le tableau 'rendu', jamais sur la caisse. */
-static int chercherRendu(const Caisse *c, int idx, int reste, int rendu[NB_TYPES])
+/* Ajoute une piece d'indice i et renvoie la caisse modifiee */
+Caisse ajouterPiece(Caisse c, int i)
 {
-    if (reste == 0) {
-        for (int j = idx; j < NB_TYPES; j++) {
+    if (i >= 0 && i < NB_TYPES)
+    {
+        c.nb[i] = c.nb[i] + 1;
+    }
+    return c;
+}
+
+/* Recherche recursive d'un rendu de 'reste' centimes avec les pieces des
+   indices idx..NB_TYPES-1, sans depasser le stock de la caisse.
+   (Un simple "on prend la plus grosse piece" peut echouer : par exemple
+   60 c avec une piece de 50 c et trois de 20 c.) */
+static int chercherRendu(Caisse c, int idx, int reste, int rendu[NB_TYPES])
+{
+    if (reste == 0)
+    {
+        for (int j = idx; j < NB_TYPES; j++)
+        {
             rendu[j] = 0;
         }
         return 1;
     }
-    if (idx == NB_TYPES) {
+    if (idx == NB_TYPES)
+    {
         return 0;
     }
 
-    int max = reste / VALEURS[idx];
-    if (max > c->nb[idx]) {
-        max = c->nb[idx];
+    int max = reste / c.valeur[idx];
+    if (max > c.nb[idx])
+    {
+        max = c.nb[idx];
     }
-    for (int n = max; n >= 0; n--) {
+    for (int n = max; n >= 0; n--)
+    {
         rendu[idx] = n;
-        if (chercherRendu(c, idx + 1, reste - n * VALEURS[idx], rendu)) {
+        if (chercherRendu(c, idx + 1, reste - n * c.valeur[idx], rendu) == 1)
+        {
             return 1;
         }
     }
     return 0;
 }
 
-int rendreMonnaie(Caisse *c, int montant, int rendu[NB_TYPES])
+/* Remplit rendu[] avec les pieces a rendre pour montant centimes.
+   Renvoie 1 si c'est possible, 0 sinon. La caisse n'est pas modifiee
+   (c est passee par valeur) : c'est retirerPieces qui la modifie. */
+int calculerRendu(Caisse c, int montant, int rendu[NB_TYPES])
 {
-    if (montant < 0) {
+    if (montant < 0)
+    {
         return 0;
     }
-    if (!chercherRendu(c, 0, montant, rendu)) {
-        return 0;   /* impossible : la caisse reste intacte */
-    }
-    /* Rendu valide : on peut maintenant modifier la caisse */
-    for (int i = 0; i < NB_TYPES; i++) {
-        c->nb[i] -= rendu[i];
-    }
-    return 1;
+    return chercherRendu(c, 0, montant, rendu);
 }
 
-/* ---------- Issue #9 : total et affichage ---------- */
+/* Retire les pieces de pieces[] et renvoie la caisse modifiee
+   (sert au rendu de monnaie ET au remboursement) */
+Caisse retirerPieces(Caisse c, int pieces[NB_TYPES])
+{
+    for (int i = 0; i < NB_TYPES; i++)
+    {
+        c.nb[i] = c.nb[i] - pieces[i];
+    }
+    return c;
+}
 
-int totalCaisse(const Caisse *c)
+/* Total de la caisse en centimes */
+int totalCaisse(Caisse c)
 {
     int total = 0;
-    for (int i = 0; i < NB_TYPES; i++) {
-        total += c->nb[i] * VALEURS[i];
+
+    for (int i = 0; i < NB_TYPES; i++)
+    {
+        total = total + c.nb[i] * c.valeur[i];
     }
     return total;
 }
 
-void afficherCaisse(const Caisse *c)
+/* Affiche le nombre de pieces de chaque valeur et le total (ex : 12,5 euros) */
+void afficherCaisse(Caisse c)
 {
-    for (int i = 0; i < NB_TYPES; i++) {
-        if (VALEURS[i] >= 100) {
-            printf("Pieces de %d EUR  : %d\n", VALEURS[i] / 100, c->nb[i]);
-        } else {
-            printf("Pieces de 0,%02d EUR : %d\n", VALEURS[i], c->nb[i]);
-        }
+    for (int i = 0; i < NB_TYPES; i++)
+    {
+        printf("Pieces de %d centimes : %d\n", c.valeur[i], c.nb[i]);
     }
 
     int t = totalCaisse(c);
-    if (t % 100 == 0) {
-        printf("Total : %d EUR\n", t / 100);
-    } else if (t % 10 == 0) {
-        printf("Total : %d,%d EUR\n", t / 100, (t % 100) / 10);   /* ex : 12,5 EUR */
-    } else {
-        printf("Total : %d,%02d EUR\n", t / 100, t % 100);
+    if (t % 100 == 0)
+    {
+        printf("Total : %d euros\n", t / 100);
+    }
+    else if (t % 10 == 0)
+    {
+        printf("Total : %d,%d euros\n", t / 100, (t % 100) / 10);
+    }
+    else
+    {
+        printf("Total : %d,%02d euros\n", t / 100, t % 100);
     }
 }
