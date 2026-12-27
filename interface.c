@@ -1,6 +1,7 @@
 /* Module 3 : Interface
    Responsable : Ostap Alban */
 #include <stdio.h>
+#include <stdlib.h>
 #include "interface.h"
 int lireEntier(int min, int max)
 {
@@ -12,14 +13,20 @@ int lireEntier(int min, int max)
     {
         lu = scanf("%d", &valeur);
 
+        if (lu == EOF)
+        {
+            /* plus rien a lire (Ctrl+D) : on arrete le programme */
+            printf("\nSaisie fermee, arret du distributeur.\n");
+            exit(0);
+        }
+
         if (lu == 0)
         {
             /* l'utilisateur a tape autre chose qu'un nombre :
                on lit les caracteres restants jusqu'a la fin de la ligne */
-            do
+            while (scanf("%c", &c) == 1 && c != '\n')
             {
-                scanf("%c", &c);
-            } while (c != '\n');
+            }
 
             printf("Saisie invalide, entrez un nombre.\n");
         }
