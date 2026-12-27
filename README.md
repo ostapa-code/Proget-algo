@@ -36,6 +36,7 @@ Projet C - ISEN 1 - Décembre 2026
 | 22/12 | Statistiques sans pointeurs fusionnées (PR #23) | boissons.c vide, caisse.c à adapter à caisse.h : la compilation échoue |
 | 23/12 | Vérification de main après les fusions du 22/12 au soir (boissons et interface, avec le menu propriétaire) | caisse.c reste à adapter à caisse.h : la compilation échoue encore |
 | 26/12 | Saisies invalides testées, caisse fusionnée (PR #26), vente complète avec rendu de monnaie | Caisse adaptée après le 23/12 |
+| 27/12 | Jalon 2 : Release v0.1, tests remplis, CHANGELOG | Conforme |
 
 ## Utilisation de l'IA
 Outil utilisé : Claude (Anthropic).
