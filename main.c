@@ -12,6 +12,9 @@ int main(void) {
      
      switch(choix)
      {
+     case -1:
+                d.enMarche = 0;
+                break;
      case 1: case 2: case 3: case 4: case 5:
      d = vendreBoisson(d, choix - 1);
      break;

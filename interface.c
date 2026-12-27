@@ -1,7 +1,6 @@
 /* Module 3 : Interface
    Responsable : Ostap Alban */
 #include <stdio.h>
-#include<stdlib.h>
 #include "interface.h"
 int lireEntier(int min, int max)
 {
@@ -13,11 +12,9 @@ int lireEntier(int min, int max)
     {
         lu = scanf("%d", &valeur);
 
-        if (lu == EOF)
+         if (lu == EOF)
         {
-            /* plus rien a lire (Ctrl+D) : on arrete le programme */
-            printf("\nSaisie fermee, arret du distributeur.\n");
-            exit(0);
+            return -1;
         }
 
         if (lu == 0)
@@ -163,6 +160,12 @@ Distributeur vendreBoisson(Distributeur d, int i)
     {
         printf("Reste a payer : %d,%02d euros. Inserez une piece (1 ou 2 euros, ou 5, 10, 20, 50 centimes) : ", (prix - paye) / 100, (prix - paye) % 100);
         valeur = lireEntier(1, 200);
+        if (valeur == -1)
+        {
+        d.caisse = retirerPieces(d.caisse, insere);
+        d.enMarche = 0;
+        return d;
+        }
 	if (valeur == 1 || valeur == 2)
 	{
     		valeur = valeur * 100;
@@ -234,6 +237,10 @@ Distributeur menuProprietaire(Distributeur d)
 
         switch (choix)
         {
+        
+            case -1:
+                d.enMarche = 0;
+                break;
             case 1:
         /* boissons */
         afficherStocks(d.catalogue);
