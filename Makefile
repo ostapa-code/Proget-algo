@@ -19,4 +19,4 @@ stats.o: stats.c stats.h boissons.h
 	gcc -g -Wall -Wextra -c stats.c
 
 clean:
-	rm distributeur *.o
+	rm -f distributeur *.o
