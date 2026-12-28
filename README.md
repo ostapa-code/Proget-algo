@@ -37,6 +37,7 @@ Projet C - ISEN 1 - Décembre 2026
 | 23/12 | Vérification de main après les fusions du 22/12 au soir (boissons et interface, avec le menu propriétaire) | caisse.c reste à adapter à caisse.h : la compilation échoue encore |
 | 26/12 | Saisies invalides testées, caisse fusionnée (PR #26), vente complète avec rendu de monnaie | Caisse adaptée après le 23/12 |
 | 27/12 | Jalon 2 : Release v0.1, tests remplis, CHANGELOG | Conforme |
+| 28/12 | Version v1.0 étiquetée ; évolution « choix du sucre » ajoutée dans l'interface | v1.0 en avance d'un jour |
 
 ## Utilisation de l'IA
 Outil utilisé : Claude (Anthropic).
@@ -49,6 +50,8 @@ Outil utilisé : Claude (Anthropic).
 | Interface | description pas à pas des algorithmes de interface.c |
 | Vérification | compilation du projet et test d'une vente avec une caisse provisoire, non ajoutée au dépôt |
 | Tests et caisse (26/12) | étapes pour tester les saisies invalides, vérification de la fusion de la caisse, proposition d'un rendu de monnaie avec des boucles (sans récursivité) |
+| Version v1.0 (28/12) | texte du CHANGELOG, commandes Git, tests de la version étiquetée par l'IA, brouillon pour la réunion 4 |
+| Choix du sucre (28/12) | code proposé par l'IA, intégré et relu par Alban, tests lancés par l'IA |
 
 Les propositions ont été relues et adaptées par l'équipe, et chacun doit
 pouvoir expliquer le code de son module.
