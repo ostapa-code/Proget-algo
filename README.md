@@ -51,7 +51,7 @@ Outil utilisé : Claude (Anthropic).
 | Vérification | compilation du projet et test d'une vente avec une caisse provisoire, non ajoutée au dépôt |
 | Tests et caisse (26/12) | étapes pour tester les saisies invalides, vérification de la fusion de la caisse, proposition d'un rendu de monnaie avec des boucles (sans récursivité) |
 | Version v1.0 (28/12) | texte du CHANGELOG, commandes Git, tests de la version étiquetée par l'IA, brouillon pour la réunion 4 |
-| Choix du sucre (28/12) | code proposé par l'IA, intégré et relu par Alban, tests lancés par l'IA |
+| Choix du sucre (28/12) | code proposé par l'IA, intégré, relu et testé par Alban ; tests complémentaires par l'IA |
 
 Les propositions ont été relues et adaptées par l'équipe, et chacun doit
 pouvoir expliquer le code de son module.
