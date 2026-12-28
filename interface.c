@@ -142,6 +142,7 @@ Distributeur vendreBoisson(Distributeur d, int i)
     int valeur = 0;
     int k = 0;
     int j = 0;
+    int sucre = 0;
     int insere[NB_TYPES] = {0};
     int rendu[NB_TYPES] = {0};
 
@@ -154,7 +155,17 @@ Distributeur vendreBoisson(Distributeur d, int i)
 
     prix = d.catalogue[i].prix;
     printf("%s : %d,%02d euros\n", d.catalogue[i].nom, prix / 100, prix % 100);
-
+      if (i != INDICE_POTAGE)
+    {
+        printf("Sucre (0 a 3) : ");
+        sucre = lireEntier(0, 3);
+        if (sucre == -1)
+        {
+            d.enMarche = 0;
+            return d;
+        }
+    }
+    
     /* 2) Paiement piece par piece */
     while (paye < prix)
     {
@@ -205,6 +216,10 @@ Distributeur vendreBoisson(Distributeur d, int i)
         retirerBoisson(d.catalogue, i);
         d.stats = enregistrerVente(d.stats, i);
         printf("Votre %s est pret. Bonne degustation !\n", d.catalogue[i].nom);
+        if (i != INDICE_POTAGE)
+        {
+        printf("Dose(s) de sucre : %d\n", sucre);
+        }
     }
     else
     {

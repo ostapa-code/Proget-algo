@@ -9,6 +9,7 @@
 
 #define CHOIX_CAISSE 8
 #define CHOIX_PROPRIETAIRE 9
+#define INDICE_POTAGE 4
 
 /* Une structure qui regroupe toute la machine (« structure de
    structures » du cours) : une fonction la recoit et la renvoie */
