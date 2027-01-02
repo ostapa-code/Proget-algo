@@ -39,6 +39,24 @@ Projet C - ISEN 1 - Décembre 2026
 | 27/12 | Jalon 2 : Release v0.1, tests remplis, CHANGELOG | Conforme |
 | 28/12 | Version v1.0 étiquetée ; évolution « choix du sucre » ajoutée dans l'interface | v1.0 en avance d'un jour |
 
+## Compiler
+make
+(make clean pour supprimer les fichiers générés)
+
+## Utiliser
+./distributeur
+les étapes:
+- initialiser la caisse : en saisissant un à un le nombre de chaque pièce et de chaque produit
+- Choisir le code propriétaire (de 0000 à 9999)
+- choisir un produit par son numéro et si c'est une boisson qui peut avoir besoin de sucre le nombre de sucre est demandé (0 à 3).
+- donner la monnaie demandée avec des pièces acceptées ( 5c, 10c, 20c, 50c, 100c ou/et 200c)
+- si l'entrée de pièce est plus important que le prix du produit le distributeur rends le reste
+- Si le choix de numéro de la demande est 8 le distributeur demande le code propriétaire et montre l'état de la caisse (si 3 codes faux d'affilés retour à l'acceuil)
+- Si le choix de numéro de la demande est 9 le distributeur demande le code propriétaire et montre le menu propriétaire composé de commande comme arrêter la machine, cloturer la journée, retour à l'acceuil, bilan de semaine ou de journée ...
+  
+
+
+
 ## Utilisation de l'IA
 Outil utilisé : Claude (Anthropic).
 
