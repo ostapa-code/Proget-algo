@@ -1,22 +1,17 @@
-all: distributeur
+CC = gcc
+CFLAGS = -Wall -Wextra
+EXEC = distributeur
+OBJ = main.o caisse.o boissons.o interface.o stats.o
 
-distributeur: main.o interface.o caisse.o boissons.o stats.o
-	gcc -o distributeur main.o interface.o caisse.o boissons.o stats.o
+all: $(EXEC)
 
-main.o: main.c interface.h caisse.h boissons.h stats.h
-	gcc -g -Wall -Wextra -c main.c
+$(EXEC): $(OBJ)
+	$(CC) $(CFLAGS) -o $(EXEC) $(OBJ)
 
-interface.o: interface.c interface.h caisse.h boissons.h stats.h
-	gcc -g -Wall -Wextra -c interface.c
-
-caisse.o: caisse.c caisse.h
-	gcc -g -Wall -Wextra -c caisse.c
-
-boissons.o: boissons.c boissons.h
-	gcc -g -Wall -Wextra -c boissons.c
-
-stats.o: stats.c stats.h boissons.h
-	gcc -g -Wall -Wextra -c stats.c
+%.o: %.c caisse.h boissons.h interface.h stats.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm distributeur *.o
+	rm -f $(OBJ) $(EXEC)
+
+.PHONY: all clean
