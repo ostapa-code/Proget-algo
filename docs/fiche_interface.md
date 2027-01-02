@@ -1,6 +1,6 @@
 # Fiche module Interface (Alban Ostap)
 ## Rôle
-Ce module fait le lien entre l'utilisateur et les trois autres modules: menus, saisie contrôlées, code propriétaire, ventes et boucle principale.
+Ce module fait le lien entre l'utilisateur et les trois autres modules: menus, saisies contrôlées, code propriétaire, ventes et boucle principale.
 ## Fichiers
 interface.h, interface.c, main.c
 ## Fonctions principales
@@ -29,5 +29,5 @@ puis mise à jour de la caisse, du stock et des statistiques.
   `caisse.c` ne correspondait pas encore à `caisse.h`, ce qui bloquait le test
   d'une vente complète. Réglé le 26/12.
 
-  ## Ce que j'ai appris
-  J'ai appris à utiliser les commandes git inconnues jusqu'alors, l'utilisation et le fonctionnement des structures en c, le fonctionnement de github, le rôle et l'utilisation du CHANGELOG et enfin les enjeux liés à l'avancement, la communication de groupe en projet et le rôle de chef de projet.
+## Ce que j'ai appris
+ J'ai appris de nouvelles commandes Git, le fonctionnement de GitHub et le rôle du CHANGELOG. J'ai aussi appris à utiliser les structures en C. Enfin, en tant que chef de projet, j'ai compris l'importance de la communication et du suivi de l'avancement dans un groupe.
