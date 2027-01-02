@@ -45,14 +45,12 @@ make
 
 ## Utiliser
 ./distributeur
-les étapes:
-- initialiser la caisse : en saisissant un à un le nombre de chaque pièce et de chaque produit
-- Choisir le code propriétaire (de 0000 à 9999)
-- choisir un produit par son numéro et si c'est une boisson qui peut avoir besoin de sucre le nombre de sucre est demandé (0 à 3).
-- donner la monnaie demandée avec des pièces acceptées ( 5c, 10c, 20c, 50c, 100c ou/et 200c)
-- si l'entrée de pièce est plus important que le prix du produit le distributeur rends le reste
-- Si le choix de numéro de la demande est 8 le distributeur demande le code propriétaire et montre l'état de la caisse (si 3 codes faux d'affilés retour à l'acceuil)
-- Si le choix de numéro de la demande est 9 le distributeur demande le code propriétaire et montre le menu propriétaire composé de commande comme arrêter la machine, cloturer la journée, retour à l'acceuil, bilan de semaine ou de journée ...
+
+1. Au démarrage, saisir le nombre de pièces de chaque valeur (0 à 100), le stock de chaque boisson (0 à 50), puis le code propriétaire (1000 à 9999).
+2. Choisir une boisson par son numéro. Pour certaines, le nombre de sucres est demandé (0 à 3).
+3. Payer pièce par pièce : 5, 10, 20 ou 50 centimes, 1 ou 2 euros (saisis en centimes). La machine rend la monnaie, ou rembourse si elle ne peut pas la rendre.
+4. Choix 8 : état de la caisse, après saisie du code (3 essais).
+5. Choix 9 : menu propriétaire (approvisionner, voir les stocks, clôturer la journée, bilan de la semaine, arrêter la machine, retour).
   
 
 
